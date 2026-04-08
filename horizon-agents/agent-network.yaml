@@ -1,0 +1,372 @@
+schemaVersion: 1.0.0
+label: Horizon Assistant Agents
+agents:
+  info-desk-agent:
+    label: Info Desk Agent
+    tags:
+      - horizon-expeditions
+    metadata:
+      protocol: a2a
+      platform: MuleSoft
+    card:
+      capabilities:
+        streaming: true
+      defaultInputModes:
+        - text
+      defaultOutputModes:
+        - text
+      description: A cruise itinerary agent that provides detailed information about Horizon Expeditions cruises including routes, duration, ships, and pricing.
+      name: Horizon Expeditions Cruise Info Desk Agent
+      preferredTransport: JSONRPC
+      protocolVersion: 0.3.0
+      skills:
+        -
+          description: Get detailed itinerary information for a specific cruise.
+          id: get_cruise_itinerary_tool
+          name: get_cruise_itinerary_tool
+          tags:
+            []
+      url: https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fgeneral_information_agent-7j2XTDE33D/invocations/
+      version: 0.0.1    
+  spa-experiences-agent:
+    label: Spa Experiences Agent
+    tags:
+      - horizon-expeditions
+    metadata:
+      protocol: a2a
+      platform: MuleSoft
+      tools:
+      - mcp:
+          ref:
+            name: spa-information-tool
+      - mcp:
+          ref:
+            name: spa-reservation-tool
+    card:
+      capabilities:
+        streaming: true
+      defaultInputModes:
+        - text
+      defaultOutputModes:
+        - text
+      description: A spa experience agent that helps guests make spa reservations and get information about available spa services at Horizon Expeditions.
+      name: Horizon Expeditions Spa Experience Agent
+      preferredTransport: JSONRPC
+      protocolVersion: 0.3.0
+      skills:
+        -
+          description: Get information about spa services and availability at Horizon Expeditions.
+          id: get_spa_information
+          name: get_spa_information
+          tags:
+            []
+        -
+          description: Get available time slots for spa services for a specific day. Returns schedule for today if no date specified.
+          id: get_spa_schedule_availability
+          name: get_spa_schedule_availability
+          tags:
+            []
+        -
+          description: Make a spa reservation for a guest at Horizon Expeditions.
+          id: make_spa_reservation
+          name: make_spa_reservation
+          tags:
+            []
+      url: https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fspa_experiences_agent-Ulh1qYCRJG/invocations/
+      version: 0.0.1
+  palonia-hotel-reservation-management-agent:
+    label: Palonia Hotel Reservation Management Agent
+    tags:
+      - horizon-expeditions
+    metadata:
+      protocol: a2a
+      platform: MuleSoft
+    card:
+      capabilities:
+        streaming: true
+      defaultInputModes:
+        - text
+      defaultOutputModes:
+        - text
+      description: A comprehensive hotel reservation management system for Palonia Hotel, partner with Horizon Expeditions
+      name: Palonia Hotel Reservation Management Agent
+      preferredTransport: JSONRPC
+      protocolVersion: 0.3.0
+      skills:
+        -
+          description: Search for hotel reservations by customer ID, reservation ID, or status.
+          id: search_reservations
+          name: search_reservations
+          tags:
+            []
+        -
+          description: Get detailed customer information and hotel booking history.
+          id: get_customer_info
+          name: get_customer_info
+          tags:
+            []
+        -
+          description: Check room availability for guests traveling for a specific expedition.
+          id: check_availability
+          name: check_availability
+          tags:
+            []
+      url: https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fpalonia_reservation_agent-wVkyUOGzeF/invocations/
+      version: 0.0.1
+  dining-agent:
+    label: Dining Agent
+    tags:
+      - horizon-expeditions
+    metadata:
+      protocol: a2a
+      platform: MuleSoft
+      tools:
+      - mcp:
+          ref:
+            name: menu-tool
+    card:
+      capabilities:
+        streaming: true
+      defaultInputModes:
+        - text
+      defaultOutputModes:
+        - text
+      description: A comprehensive dining assistant for Horizon Expeditions cruise line. Enhanced with MCP-based tools for menu information including allergy details, dietary restrictions, and ingredients. Also assists with making and managing restaurant reservations for specialty restaurants and the main dining room.
+      name: Dining Agent
+      preferredTransport: JSONRPC
+      protocolVersion: 0.3.0
+      skills:
+        -
+          description: |-
+            Get comprehensive menu information including allergy info, dietary restrictions, and ingredients.
+            Uses MCP server when available, falls back to local data when server is unavailable.
+
+            Returns:
+                JSON string with menu information
+          id: get_menu_information
+          name: get_menu_information
+          tags:
+            []
+        -
+          description: |-
+            Search menu items that are safe for specific allergies or dietary restrictions.
+            Uses MCP server when available, falls back to local data when server is unavailable.
+
+            Returns:
+                JSON string with filtered menu items and safety information
+          id: search_menu_by_allergy
+          name: search_menu_by_allergy
+          tags:
+            []
+        -
+          description: |-
+            Get existing restaurant reservations for a voyage or specific guest.
+
+            Returns:
+                JSON string with reservation information
+          id: get_restaurant_reservations
+          name: get_restaurant_reservations
+          tags:
+            []
+        -
+          description: |-
+            Make a new restaurant reservation.
+
+            Returns:
+                Confirmation message with reservation details
+          id: make_reservation
+          name: make_reservation
+          tags:
+            []
+      url: https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fdining_agent-3ITmgH4wqt/invocations/
+      version: 0.0.1
+  payment-agent:
+    label: Payment Agent
+    tags:
+      - horizon-expeditions
+    metadata:
+      protocol: a2a
+      platform: MuleSoft
+    card:
+      capabilities:
+        streaming: true
+      defaultInputModes:
+        - text
+      defaultOutputModes:
+        - text
+      description: A payment agent for Horizon Expedition cruises that processes payments and refunds for onboard services (spa, dining, excursions, etc.) using customer email and card on file. Automatically uses the customer's saved payment method.
+      name: Horizon Expedition Payment Agent
+      preferredTransport: JSONRPC
+      protocolVersion: 0.3.0
+      skills:
+        -
+          description: |-
+            Process a payment for a Horizon Expedition cruise service using the customer's email and card on file.
+
+            Returns:
+                A detailed order confirmation with typical Stripe payment information
+          id: process_payment
+          name: process_payment
+          tags:
+            []
+        -
+          description: |-
+            Refund a payment for a Horizon Expedition cruise service.
+
+            Returns:
+                A detailed refund confirmation with typical Stripe refund information
+          id: refund_payment
+          name: refund_payment
+          tags:
+            []
+      url: https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn:aws:bedrock-agentcore:us-west-2:994327375214:runtime/payment_agent-KZvlh7A1m7/invocations/
+      version: 0.0.1
+  scheduling-agent:
+    label: Scheduling Agent
+    tags:
+      - horizon-expeditions
+    metadata:
+      protocol: a2a
+      platform: MuleSoft
+    card:
+      capabilities:
+        streaming: true
+      defaultInputModes:
+        - text
+      defaultOutputModes:
+        - text
+      description: A personal scheduling agent that helps Horizon Expeditions customers manage their cruise activities, book appointments, and organize their daily schedules. Can view schedules, book activities, cancel reservations, and modify existing bookings.
+      name: Horizon Expeditions Personal Scheduling Agent
+      preferredTransport: JSONRPC
+      protocolVersion: 0.3.0
+      skills:
+        -
+          description: Get a customer's personal schedule for a specific date or all dates. If date is 'today' or None, returns today's schedule.
+          id: get_customer_schedule
+          name: get_customer_schedule
+          tags:
+            []
+        -
+          description: Book a new activity for a customer.
+          id: book_activity
+          name: book_activity
+          tags:
+            []
+        -
+          description: Cancel an existing activity for a customer.
+          id: cancel_activity
+          name: cancel_activity
+          tags:
+            []
+        -
+          description: Get information about available activities and services.
+          id: get_available_activities
+          name: get_available_activities
+          tags:
+            []
+        -
+          description: Modify an existing activity (change time or activity type).
+          id: modify_activity
+          name: modify_activity
+          tags:
+            []
+      url: https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fcustomer_schedule_agent-pqEP5M4Wfw/invocations/
+      version: 0.0.1
+
+connections:
+  info-desk-agent-connection:
+    kind: agent
+    ref:
+      name: info-desk-agent
+    spec:
+      url: ${info-desk-agent.cardUrl}
+      authentication:
+        kind: oauth2-client-credentials
+        token:
+           bodyEncoding: form
+           timeout: 300
+           url: ${oauth.tokenUrl}
+        clientId: ${oauth.clientId}
+        clientSecret: ${oauth.clientSecret}
+        scopes:
+        - "mule_agent/full"
+  spa-experiences-agent-connection:
+    kind: agent
+    ref:
+      name: spa-experiences-agent
+    spec:
+      url: ${spa-experiences-agent.cardUrl}
+      authentication:
+        kind: oauth2-client-credentials
+        token:
+           bodyEncoding: form
+           timeout: 300
+           url: ${oauth.tokenUrl}
+        clientId: ${oauth.clientId}
+        clientSecret: ${oauth.clientSecret}
+        scopes:
+        - "mule_agent/full"
+  palonia-hotel-reservation-management-agent-connection:
+    kind: agent
+    ref:
+      name: palonia-hotel-reservation-management-agent
+    spec:
+      url: ${palonia-hotel-reservation-management-agent.cardUrl}
+      authentication:
+        kind: oauth2-client-credentials
+        token:
+           bodyEncoding: form
+           timeout: 300
+           url: ${oauth.tokenUrl}
+        clientId: ${oauth.clientId}
+        clientSecret: ${oauth.clientSecret}
+        scopes:
+        - "mule_agent/full"
+  dining-agent-connection:
+    kind: agent
+    ref:
+      name: dining-agent
+    spec:
+      url: ${dining-agent.cardUrl}
+      authentication:
+        kind: oauth2-client-credentials
+        token:
+           bodyEncoding: form
+           timeout: 300
+           url: ${oauth.tokenUrl}
+        clientId: ${oauth.clientId}
+        clientSecret: ${oauth.clientSecret}
+        scopes:
+        - "mule_agent/full"
+  payment-agent-connection:
+    kind: agent
+    ref:
+      name: payment-agent
+    spec:
+      url: ${payment-agent.cardUrl}
+      authentication:
+        kind: oauth2-client-credentials
+        token:
+           bodyEncoding: form
+           timeout: 300
+           url: ${oauth.tokenUrl}
+        clientId: ${oauth.clientId}
+        clientSecret: ${oauth.clientSecret}
+        scopes:
+        - "mule_agent/full"
+  scheduling-agent-connection:
+    kind: agent
+    ref:
+      name: scheduling-agent
+    spec:
+      url: ${scheduling-agent.cardUrl}
+      authentication:
+        kind: oauth2-client-credentials
+        token:
+           bodyEncoding: form
+           timeout: 300
+           url: ${oauth.tokenUrl}
+        clientId: ${oauth.clientId}
+        clientSecret: ${oauth.clientSecret}
+        scopes:
+        - "mule_agent/full"

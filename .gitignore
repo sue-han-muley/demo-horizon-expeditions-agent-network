@@ -1,0 +1,5 @@
+# Local exchange credentials (sensitive)
+exchange.json
+
+# Mule build output (includes packaged exchange.json)
+target/

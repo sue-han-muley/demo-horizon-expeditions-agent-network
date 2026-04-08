@@ -1,0 +1,157 @@
+{
+  "main": "agent-network.yaml",
+  "name": "horizon-agents",
+  "classifier": "agent-network",
+  "organizationId": "YOUR_ORGANIZATION_GUID",
+  "descriptorVersion": "1.0.0",
+  "tags": [],
+  "metadata": {
+    "variables": {
+      "oauth": {
+        "clientId": {
+          "description": "Horizon Assistant Broker Client ID",
+          "default": "YOUR_OAUTH_CLIENT_ID",
+          "secret": false
+        },
+        "clientSecret": {
+          "description": "Horizon Assistant Broker Client Secret",
+          "default": "YOUR_OAUTH_CLIENT_SECRET",
+          "secret": true
+        },
+        "tokenUrl": {
+          "description": "AWS Cognito Token URL",
+          "default": "https://YOUR_COGNITO_DOMAIN.auth.YOUR_AWS_REGION.amazoncognito.com/oauth2/token",
+          "secret": false
+        },
+        "scope": {
+          "description": "OAuth Scope",
+          "default": "mule_agent/full"
+        }
+      },
+      "info-desk-agent": {
+        "cardUrl": {
+          "description": "Info Desk Agent Card URL",
+          "default": "https://bedrock-agentcore.YOUR_AWS_REGION.amazonaws.com/runtimes/YOUR_ENCODED_RUNTIME_ARN/invocations/",
+          "secret": false
+        }
+      },
+      "palonia-hotel-reservation-management-agent": {
+        "cardUrl": {
+          "description": "Hotel Reservation Agent Card URL",
+          "default": "https://bedrock-agentcore.YOUR_AWS_REGION.amazonaws.com/runtimes/YOUR_ENCODED_RUNTIME_ARN/invocations/",
+          "secret": false
+        }
+      },
+      "dining-agent": {
+        "cardUrl": {
+          "description": "Dining Agent Card URL",
+          "default": "https://bedrock-agentcore.YOUR_AWS_REGION.amazonaws.com/runtimes/YOUR_ENCODED_RUNTIME_ARN/invocations/",
+          "secret": false
+        }
+      },
+      "payment-agent": {
+        "cardUrl": {
+          "description": "Payment Agent Card URL",
+          "default": "https://bedrock-agentcore.YOUR_AWS_REGION.amazonaws.com/runtimes/YOUR_ENCODED_RUNTIME_ARN/invocations/",
+          "secret": false
+        }
+      },
+      "scheduling-agent": {
+        "cardUrl": {
+          "description": "Schedule Agent Card URL",
+          "default": "https://bedrock-agentcore.YOUR_AWS_REGION.amazonaws.com/runtimes/YOUR_ENCODED_RUNTIME_ARN/invocations/",
+          "secret": false
+        }
+      },
+      "spa-experiences-agent": {
+        "cardUrl": {
+          "description": "Spa Experiences Agent Card URL",
+          "default": "https://bedrock-agentcore.YOUR_AWS_REGION.amazonaws.com/runtimes/YOUR_ENCODED_RUNTIME_ARN/invocations/",
+          "secret": false
+        }
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "spa-information-tool",
+      "version": "4.0.0"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "spa-reservation-tool",
+      "version": "4.0.0"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "menu-tool",
+      "version": "4.0.0"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "Customer-Schedule-MCP-Server",
+      "version": "1.0.0"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "dining-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "info-desk-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "palonia-hotel-reservation-management-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "payment-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "scheduling-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "spa-experiences-agent",
+      "version": "4.0.4"
+    },
+    {
+      "groupId": "YOUR_SCHEMA_PACKAGING_ORG_GUID",
+      "assetId": "credential-injection-oauth2",
+      "version": "1.2.0",
+      "classifier": "schema",
+      "packaging": "zip"
+    }
+  ],
+  "groupId": "YOUR_ORGANIZATION_GUID",
+  "assetId": "horizon-agents",
+  "version": "4.0.4"
+}

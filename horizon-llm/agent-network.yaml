@@ -1,0 +1,38 @@
+schemaVersion: 1.0.0
+label: Horizon Assistant LLM
+
+llmProviders:
+  Open-AI-LLM:
+    label: OpenAI
+    description: OpenAI LLM Provider for Horizon Assistant
+    metadata:
+      platform: OpenAI
+
+connections:
+ Open-AI-LLM-connection:
+   kind: llm
+   ref:
+     name: Open-AI-LLM
+   spec:
+     url: https://api.openai.com/v1/
+     configuration:
+       apiKey: ${openai.apiKey}
+       timeout: 600000
+     policies:
+         - ref:
+             name: message-logging
+             namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+           configuration:
+             loggingConfiguration:
+                 - itemName: "Payload"
+                   itemData:
+                       message: "#[payload]"
+                       firstSection: true
+                       secondSection: true
+                       level: "INFO"
+                 - itemName: "Headers"
+                   itemData:
+                       message: "#[attributes.headers]"
+                       firstSection: true
+                       secondSection: true
+                       level: "INFO"

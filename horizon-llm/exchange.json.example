@@ -1,0 +1,38 @@
+{
+  "main": "agent-network.yaml",
+  "name": "Horizon-LLM",
+  "classifier": "agent-network",
+  "organizationId": "YOUR_ORGANIZATION_GUID",
+  "descriptorVersion": "1.0.0",
+  "tags": [],
+  "metadata": {
+    "variables": {
+      "openai": {
+        "apiKey": {
+          "description": "OpenAI API key",
+          "default": "YOUR_OPENAI_API_KEY",
+          "secret": false
+        }
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "classifier": "llm-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "Open-AI-LLM",
+      "version": "3.0.4"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "YOUR_SCHEMA_PACKAGING_ORG_GUID",
+      "assetId": "message-logging",
+      "version": "2.0.2"
+    }
+  ],
+  "groupId": "YOUR_ORGANIZATION_GUID",
+  "assetId": "horizon-llm",
+  "version": "4.0.0"
+}

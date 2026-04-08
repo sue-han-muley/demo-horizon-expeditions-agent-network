@@ -1,0 +1,107 @@
+{
+  "main": "agent-network.yaml",
+  "name": "Horizon Assistant Network",
+  "classifier": "agent-network",
+  "organizationId": "YOUR_ORGANIZATION_GUID",
+  "descriptorVersion": "1.0.0",
+  "tags": [],
+  "metadata": {
+    "variables": {}
+  },
+  "dependencies": [
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "spa-experiences-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "scheduling-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "sap-inventory-management-tool",
+      "version": "1.0.0"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "payment-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "netsuite-order-management-tool",
+      "version": "2.0.2"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "location-services-tool",
+      "version": "3.0.4"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "info-desk-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "dining-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "llm-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "Open-AI-LLM",
+      "version": "4.0.0"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "palonia-hotel-reservation-management-agent",
+      "version": "4.0.4"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "YOUR_SCHEMA_PACKAGING_ORG_GUID",
+      "assetId": "a-two-a-pii-detector",
+      "version": "1.0.1"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "housekeeping-request-tool",
+      "version": "4.0.0"
+    },
+    {
+      "classifier": "agent-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "horizon-assistant",
+      "version": "4.0.2"
+    }
+  ],
+  "groupId": "YOUR_ORGANIZATION_GUID",
+  "assetId": "horizon-assistant-network",
+  "version": "4.0.3"
+}

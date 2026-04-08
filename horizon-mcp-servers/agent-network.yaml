@@ -1,0 +1,182 @@
+schemaVersion: 1.0.0
+label: Horizon MCP Servers
+mcpServers:
+  sap-inventory-management-tool:
+    label: SAP Inventory Management Tool
+    tags:
+      - horizon-expeditions
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: get-sap-inventory
+          description: Retrieve inventory information from SAP
+          inputSchema: {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                  "item_name": {
+                    "type": "string",
+                    "description": "Optional item name you can provide"
+                  }
+                },
+                "required": []
+            }
+  netsuite-order-management-tool:
+    label: NetSuite Order Management Tool
+    tags:
+      - horizon-expeditions
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: get-netsuite-oms
+          description: Get Order Information from NetSuite
+          inputSchema: {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "required": []
+            }
+  location-services-tool:
+    label: Location Services Tool
+    tags:
+      - horizon-expeditions
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: get-location-services
+          description: Get location from the user's device
+          inputSchema: {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "required": []
+            }
+  housekeeping-request-tool:
+    label: Housekeeping Request Tool
+    tags:
+      - horizon-expeditions
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: housekeepingRequestTool
+          description: Request housekeeping service for a cabin.
+          inputSchema: {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "cabinId": { "type": "string", "description": "Cabin ID" },
+                    "requestTime": { "type": "string", "description": "Time of request" }
+                },
+                "required": ["cabinId"]
+            }
+  menu-tool:
+    label: Restaurant Menu Tool
+    tags:
+      - horizon-expeditions
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: get-comprehensive-menu-data
+          description: Retrieve comprehensive menu data including voyage plans, allergens, and dietary information
+          inputSchema: {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "required": []
+            }
+  spa-information-tool:
+    label: Spa Information Tool
+    tags:
+      - horizon-expeditions
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: get-spa-services
+          description: Retrieve comprehensive spa service information provided by Horizon Expeditions
+          inputSchema: {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "required": []
+            }
+  spa-reservation-tool:
+    label: Spa Reservation Tool
+    tags:
+      - horizon-expeditions
+    metadata:
+      transport:
+        kind: streamableHttp
+        path: /mcp
+      tools:
+        - name: get-spa-reservations
+          description: Retrieve comprehensive spa reservation information
+          inputSchema: {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {},
+                "required": []
+            }
+
+connections:
+ sap-inventory-management-tool-connection:
+   kind: mcp
+   ref:
+     name: sap-inventory-management-tool
+   spec:
+     url: ${sap-inventory-management-tool.url}
+ netsuite-order-management-tool-connection:
+   kind: mcp
+   ref:
+     name: netsuite-order-management-tool
+   spec:
+     url: ${netsuite-order-management-tool.url}
+ location-services-tool-connection:
+   kind: mcp
+   ref:
+     name: location-services-tool
+   spec:
+     url: ${location-services-tool.url}
+ menu-tool-connection:
+   kind: mcp
+   ref:
+     name: menu-tool
+   spec:
+     url: ${menu-tool.url}
+ spa-information-tool-connection:
+   kind: mcp
+   ref:
+     name: spa-information-tool
+   spec:
+     url: ${spa-information-tool.url}
+ spa-reservation-tool-connection:
+   kind: mcp
+   ref:
+     name: spa-reservation-tool
+   spec:
+     url: ${spa-reservation-tool.url}
+ housekeeping-request-tool-connection:
+   kind: mcp
+   ref:
+     name: housekeeping-request-tool
+   spec:
+     url: ${housekeeping-request-tool.url}
+     policies:
+       - ref:
+           name: mcp-pii-detector
+           namespace: 68ef9520-24e9-4cf2-b2f5-620025690913
+         configuration:
+           entities:
+             - US SSN
+           action: Reject	

@@ -1,0 +1,41 @@
+# Bedrock AgentCore invocation URLs (region: us-west-2)
+# Template: https://bedrock-agentcore.<region>.amazonaws.com/runtimes/<runtime-id>/invocations/
+
+horizon_payment_agent:         https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn:aws:bedrock-agentcore:us-west-2:994327375214:runtime/payment_agent-KZvlh7A1m7/invocations/
+horizon_spa_experience_agent:   https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fspa_experiences_agent-Ulh1qYCRJG/invocations/
+horizon_information_agent:      https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fgeneral_information_agent-7j2XTDE33D/invocations/
+horizon_booking_agent:          https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fpalonia_reservation_agent-wVkyUOGzeF/invocations/
+horizon_dining_agent:           https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fdining_agent-3ITmgH4wqt/invocations/
+horizon_scheduling_agent:       https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Fcustomer_schedule_agent-pqEP5M4Wfw/invocations/
+restaurant_inventory_agent:     https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A994327375214%3Aruntime%2Frestaurant_inventory_agent-h7JHO3589N/invocations/
+
+agentcore-urls.txt || exchange.json
+horizon_payment_agent | payment-agent
+horizon_booking_agent | palonia-hotel-reservation-management-agent
+horizon_dining_agent | dining-agent
+horizon_scheduling_agent | schedule-agent
+horizon_spa_experience_agent | spa-experiences-agent
+horizon_information_agent | info-desk-agent
+
+
+USE THIS: double encoded url: 
+horizon_payment_agent:
+https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%253Aaws%253Abedrock-agentcore%253Aus-west-2%253A994327375214%253Aruntime%252Fpayment_agent-KZvlh7A1m7/invocations/
+
+horizon_spa_experience_agent:
+https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%253Aaws%253Abedrock-agentcore%253Aus-west-2%253A994327375214%253Aruntime%252Fspa_experiences_agent-Ulh1qYCRJG/invocations/
+
+horizon_information_agent:
+https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%253Aaws%253Abedrock-agentcore%253Aus-west-2%253A994327375214%253Aruntime%252Fgeneral_information_agent-7j2XTDE33D/invocations/
+
+horizon_booking_agent:
+https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%253Aaws%253Abedrock-agentcore%253Aus-west-2%253A994327375214%253Aruntime%252Fpalonia_reservation_agent-wVkyUOGzeF/invocations/
+
+horizon_dining_agent:
+https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%253Aaws%253Abedrock-agentcore%253Aus-west-2%253A994327375214%253Aruntime%252Fdining_agent-3ITmgH4wqt/invocations/
+
+horizon_scheduling_agent:
+https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%253Aaws%253Abedrock-agentcore%253Aus-west-2%253A994327375214%253Aruntime%252Fcustomer_schedule_agent-pqEP5M4Wfw/invocations/
+
+restaurant_inventory_agent:
+https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%253Aaws%253Abedrock-agentcore%253Aus-west-2%253A994327375214%253Aruntime%252Frestaurant_inventory_agent-h7JHO3589N/invocations/

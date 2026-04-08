@@ -1,0 +1,129 @@
+{
+  "main": "agent-network.yaml",
+  "name": "horizon-mcp-servers",
+  "classifier": "agent-network",
+  "organizationId": "YOUR_ORGANIZATION_GUID",
+  "descriptorVersion": "1.0.0",
+  "tags": [],
+  "metadata": {
+    "variables": {
+      "sap-inventory-management-tool": {
+        "url": {
+          "description": "SAP Inventory Management Tool URL",
+          "default": "https://YOUR_SAP_INVENTORY_MCP_BASE_URL/",
+          "secret": false
+        }
+      },
+      "netsuite-order-management-tool": {
+        "url": {
+          "description": "Netsuite Order Management Tool URL",
+          "default": "https://YOUR_NETSUITE_MCP_BASE_URL/",
+          "secret": false
+        }
+      },
+      "location-services-tool": {
+        "url": {
+          "description": "Location Services Tool URL",
+          "default": "https://YOUR_LOCATION_MCP_BASE_URL/",
+          "secret": false
+        }
+      },
+      "housekeeping-request-tool": {
+        "url": {
+          "description": "Housekeeping Request Tool URL",
+          "default": "https://YOUR_HOUSEKEEPING_MCP_BASE_URL/",
+          "secret": false
+        }
+      },
+      "menu-tool": {
+        "url": {
+          "description": "Menu Tool URL",
+          "default": "https://YOUR_MENU_MCP_BASE_URL/",
+          "secret": false
+        }
+      },
+      "spa-information-tool": {
+        "url": {
+          "description": "Spa Information Tool URL",
+          "default": "https://YOUR_SPA_INFORMATION_MCP_BASE_URL/",
+          "secret": false
+        }
+      },
+      "spa-reservation-tool": {
+        "url": {
+          "description": "Spa Reservation Tool URL",
+          "default": "https://YOUR_SPA_RESERVATION_MCP_BASE_URL/",
+          "secret": false
+        }
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "Customer-Schedule-MCP-Server",
+      "version": "1.0.0"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "housekeeping-request-tool",
+      "version": "3.0.4"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "location-services-tool",
+      "version": "3.0.4"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "menu-tool",
+      "version": "3.0.4"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "netsuite-order-management-tool",
+      "version": "3.0.4"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "sap-inventory-management-tool",
+      "version": "3.0.4"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "spa-information-tool",
+      "version": "3.0.4"
+    },
+    {
+      "classifier": "mcp-metadata",
+      "packaging": "zip",
+      "groupId": "YOUR_ORGANIZATION_GUID",
+      "assetId": "spa-reservation-tool",
+      "version": "3.0.4"
+    },
+    {
+      "classifier": "schema",
+      "packaging": "zip",
+      "groupId": "YOUR_SCHEMA_PACKAGING_ORG_GUID",
+      "assetId": "mcp-pii-detector",
+      "version": "1.0.0"
+    }
+  ],
+  "groupId": "YOUR_ORGANIZATION_GUID",
+  "assetId": "horizon-mcp-servers",
+  "version": "4.0.0"
+}
