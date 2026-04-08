@@ -18,8 +18,8 @@ Each module contains an `agent-network.yaml` and relies on a local `exchange.jso
 ## Prerequisites
 
 - **Anypoint Platform** access and assets published to Exchange that match the dependency `assetId` / `version` entries you use
-- **Mule 4** tooling suitable for your workflow (for example Anypoint Studio or Maven-based builds for the broker app in `horizon-assistant-network`)
-- Deployed **MCP** endpoints and **Bedrock Agent Core** runtimes if you use the defaults described in your `exchange.json`
+- **Mule 4** tooling suitable for your workflow (for example Anypoint Cdoe Builder builds for the broker app in `horizon-assistant-network`)
+- Deployed **MCP** endpoints and **Amazon Bedrock AgentCore** runtimes if you use the defaults described in your `exchange.json`
 
 ## Local configuration
 
